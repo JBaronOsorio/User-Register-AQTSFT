@@ -18,5 +18,61 @@ Antes de ejecutar el proyecto es necesario tener instalado:
 ## 2. Clonar el repositorio
 
 ```bash
-git clone https://github.com/USUARIO/REPOSITORIO.git
+git clone https://github.com/JBaronOsorio/User-Register-AQTSFT.git
 cd REPOSITORIO
+
+---
+
+## 3. Crear y activar el entorno virtual
+
+```bash
+python -m venv venv
+venv\Scripts\activate
+
+---
+
+## 4. Instalar dependencias
+
+```bash
+pip install django psycopg2-binary
+
+---
+
+## 5. Configuración base de Datos
+
+```sql
+CREATE DATABASE usuarios_db;
+CREATE USER usuario_django WITH PASSWORD 'password';
+GRANT ALL PRIVILEGES ON DATABASE usuarios_db TO usuario_django;
+
+---
+
+## 6. Configuracion Settings.py y Migraciones
+
+DATABASES = {
+    'default': {
+        'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'usuarios_db',
+        'USER': 'usuario_django',
+        'PASSWORD': 'password',
+        'HOST': 'localhost',
+        'PORT': '5432',
+    }
+}
+
+```bash
+python manage.py makemigrations
+python manage.py migrate
+
+---
+
+## 7. Ejecutar Servidor y probar app
+
+```bash
+python manage.py runserver
+
+---
+
+
+
+
