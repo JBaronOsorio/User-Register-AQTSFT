@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Usuario</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f8;
+            padding: 40px;
+        }
+        .container {
+            max-width: 400px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+        input, button {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+        button {
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        ul {
+            margin-top: 20px;
+        }
+        .error {
+            color: red;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Registro de Usuario</h2>
+
+    {% if mensaje %}
+        <p class="error">{{ mensaje }}</p>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        <input type="text" name="nombre_usuario" placeholder="Nombre de usuario">
+        <button type="submit">Guardar</button>
+    </form>
+
+    <h3>Usuarios registrados</h3>
+    <ul>
+        {% for usuario in usuarios %}
+            <li>{{ usuario.nombre_usuario }}</li>
+        {% empty %}
+            <li>No hay usuarios registrados</li>
+        {% endfor %}
+    </ul>
+</div>
+
+</body>
+</html>
